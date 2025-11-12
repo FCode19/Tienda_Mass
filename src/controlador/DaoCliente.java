@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.Cliente;
 public class DaoCliente {
-    // Insertar un cliente
     public boolean insertar(Cliente c) {
         String sql = "INSERT INTO clientes(dni, nombre, apellido, correo, clave, estado) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection con = Conexion.getConnection();
@@ -23,7 +22,6 @@ public class DaoCliente {
         }
     }
 
-    // Obtener por DNI
     public Cliente obtenerPorDni(String dni) {
         String sql = "SELECT dni, nombre, apellido, correo, clave, estado FROM clientes WHERE dni = ?";
         try (Connection con = Conexion.getConnection();
@@ -47,7 +45,6 @@ public class DaoCliente {
         return null;
     }
 
-    // Actualizar (por dni)
     public boolean actualizar(Cliente c) {
         String sql = "UPDATE clientes SET nombre = ?, apellido = ?, correo = ?, clave = ?, estado = ? WHERE dni = ?";
         try (Connection con = Conexion.getConnection();
@@ -65,7 +62,6 @@ public class DaoCliente {
         }
     }
 
-    // Eliminar por DNI
     public boolean eliminar(String dni) {
         String sql = "DELETE FROM clientes WHERE dni = ?";
         try (Connection con = Conexion.getConnection();
@@ -78,7 +74,6 @@ public class DaoCliente {
         }
     }
 
-    // Listar todos
     public List<Cliente> listarTodos() {
         List<Cliente> lista = new ArrayList<>();
         String sql = "SELECT dni, nombre, apellido, correo, clave, estado FROM clientes";

@@ -29,7 +29,6 @@ public class VistaCliente extends javax.swing.JFrame {
         }
     }
 
-    // Selecciona la fila en la tabla si existe el dni
     private void seleccionarFilaEnTabla(String dni) {
         DefaultTableModel m = (DefaultTableModel) tblClientes.getModel();
         for (int i = 0; i < m.getRowCount(); i++) {
@@ -64,7 +63,7 @@ public class VistaCliente extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(255, 255, 102));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo_desk.png"))); // NOI18N
@@ -117,6 +116,11 @@ public class VistaCliente extends javax.swing.JFrame {
         jPanel1.add(btnEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 100, 40, -1));
 
         jButton1.setText("SALIR");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
         jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 460, -1, -1));
 
         btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/actualizar.png"))); // NOI18N
@@ -157,9 +161,7 @@ public class VistaCliente extends javax.swing.JFrame {
         }
         Cliente c = dao.obtenerPorDni(dni);
         if (c != null) {
-            // Mostrar información breve
             JOptionPane.showMessageDialog(this, "Cliente encontrado:\n" + c);
-            // Opcional: seleccionar fila en la tabla si está listado
             seleccionarFilaEnTabla(dni);
         } else {
             JOptionPane.showMessageDialog(this, "No se encontró cliente con DNI: " + dni);
@@ -196,7 +198,6 @@ public class VistaCliente extends javax.swing.JFrame {
             return;
         }
 
-        // Usamos JOptionPane con valores por defecto (prefill)
         String nombre = (String) JOptionPane.showInputDialog(this, "Nombre:", "Editar", JOptionPane.PLAIN_MESSAGE, null, null, c.getNombre());
         if (nombre == null) return;
         String apellido = (String) JOptionPane.showInputDialog(this, "Apellido:", "Editar", JOptionPane.PLAIN_MESSAGE, null, null, c.getApellido());
@@ -208,7 +209,6 @@ public class VistaCliente extends javax.swing.JFrame {
         String estado = (String) JOptionPane.showInputDialog(this, "Estado:", "Editar", JOptionPane.PLAIN_MESSAGE, null, null, c.getEstado());
         if (estado == null) return;
 
-        // Actualizar objeto y BD
         c.setNombre(nombre);
         c.setApellido(apellido);
         c.setCorreo(correo);
@@ -227,7 +227,7 @@ public class VistaCliente extends javax.swing.JFrame {
     private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
         try {
             String dni = JOptionPane.showInputDialog(this, "Ingrese DNI (8 chars):");
-            if (dni == null) return; // cancelado
+            if (dni == null) return;
             dni = dni.trim();
             if (dni.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "DNI obligatorio.");
@@ -260,8 +260,12 @@ public class VistaCliente extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAgregarActionPerformed
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
-        
+        listarClientes();
     }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments

@@ -15,7 +15,7 @@ public class TestConexion {
                 System.out.println("Conexión exitosa a la BD 'tienda_mass'.");
                 System.out.println("Auto-commit: " + con.getAutoCommit());
             } else {
-                System.out.println("No se pudo establecer la conexión (objeto Connection nulo o cerrado).");
+                System.out.println("No se pudo establecer la conexión.");
             }
         } catch (Exception ex) {
             System.err.println("Fallo al conectar: " + ex.getMessage());
